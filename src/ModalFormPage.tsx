@@ -42,8 +42,6 @@ const ModalFormPage = () => {
   return (
     <div>
       <div style={{ padding: "20px", textAlign: "center" }}>
-        <h1 style={{ marginBottom: "20px" }}>모달 폼</h1>
-
         <button
           ref={triggerRef}
           onClick={handleExampleUsage}
@@ -57,7 +55,7 @@ const ModalFormPage = () => {
             cursor: "pointer",
           }}
         >
-          연락처 폼 열기
+          신청폼 작성하기
         </button>
       </div>
 

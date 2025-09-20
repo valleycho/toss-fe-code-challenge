@@ -30,7 +30,8 @@ export const FormModal = ({
     defaultValues: {
       name: "",
       email: "",
-      message: "",
+      experience: "",
+      githubUrl: "",
     },
   });
 
@@ -133,16 +134,16 @@ export const FormModal = ({
                 fontWeight: "500",
               }}
             >
-              이름 <span aria-label="필수 입력">*</span>
+              이름/닉네임 <span aria-label="필수 입력">*</span>
             </label>
             <input
               id="name"
               type="text"
               {...register("name", {
-                required: "이름은 필수 입력 항목입니다.",
+                required: "이름/닉네임은 필수 입력 항목입니다.",
                 minLength: {
                   value: 2,
-                  message: "이름은 최소 2글자 이상이어야 합니다.",
+                  message: "이름/닉네임은 최소 2글자 이상이어야 합니다.",
                 },
               })}
               aria-invalid={errors.name ? "true" : "false"}
@@ -165,7 +166,7 @@ export const FormModal = ({
                 marginTop: "2px",
               }}
             >
-              최소 2글자 이상 입력해주세요.
+              실명 또는 닉네임을 입력해주세요.
             </div>
             {errors.name && (
               <div
@@ -240,56 +241,57 @@ export const FormModal = ({
             )}
           </div>
 
-          <div style={{ marginBottom: "24px" }}>
+          <div style={{ marginBottom: "16px" }}>
             <label
-              htmlFor="message"
+              htmlFor="experience"
               style={{
                 display: "block",
                 marginBottom: "4px",
                 fontWeight: "500",
               }}
             >
-              메시지 <span aria-label="필수 입력">*</span>
+              FE 경력연차 <span aria-label="필수 입력">*</span>
             </label>
-            <textarea
-              id="message"
-              rows={4}
-              {...register("message", {
-                required: "메시지는 필수 입력 항목입니다.",
-                minLength: {
-                  value: 10,
-                  message: "메시지는 최소 10글자 이상이어야 합니다.",
-                },
+            <select
+              id="experience"
+              {...register("experience", {
+                required: "경력연차를 선택해주세요.",
               })}
-              aria-invalid={errors.message ? "true" : "false"}
+              aria-invalid={errors.experience ? "true" : "false"}
               aria-describedby={
-                errors.message ? "message-error" : "message-help"
+                errors.experience ? "experience-error" : "experience-help"
               }
               aria-required="true"
               style={{
                 width: "100%",
                 padding: "8px 12px",
-                border: `2px solid ${errors.message ? "#e53e3e" : "#d1d5db"}`,
+                border: `2px solid ${
+                  errors.experience ? "#e53e3e" : "#d1d5db"
+                }`,
                 borderRadius: "4px",
                 fontSize: "16px",
                 outline: "none",
-                resize: "vertical",
-                fontFamily: "inherit",
+                backgroundColor: "white",
               }}
-            />
+            >
+              <option value="">선택해주세요</option>
+              <option value="0-3">0~3년</option>
+              <option value="4-7">4~7년</option>
+              <option value="10+">10년 이상</option>
+            </select>
             <div
-              id="message-help"
+              id="experience-help"
               style={{
                 fontSize: "12px",
                 color: "#6b7280",
                 marginTop: "2px",
               }}
             >
-              최소 10글자 이상의 메시지를 입력해주세요.
+              Frontend 개발 경력연차를 선택해주세요.
             </div>
-            {errors.message && (
+            {errors.experience && (
               <div
-                id="message-error"
+                id="experience-error"
                 role="alert"
                 style={{
                   color: "#e53e3e",
@@ -297,7 +299,68 @@ export const FormModal = ({
                   marginTop: "4px",
                 }}
               >
-                {errors.message.message}
+                {errors.experience.message}
+              </div>
+            )}
+          </div>
+
+          <div style={{ marginBottom: "24px" }}>
+            <label
+              htmlFor="githubUrl"
+              style={{
+                display: "block",
+                marginBottom: "4px",
+                fontWeight: "500",
+              }}
+            >
+              GitHub 링크{" "}
+              <span style={{ color: "#6b7280", fontWeight: "normal" }}>
+                (선택)
+              </span>
+            </label>
+            <input
+              id="githubUrl"
+              type="url"
+              {...register("githubUrl", {
+                pattern: {
+                  value: /^https?:\/\/(www\.)?github\.com\/[a-zA-Z0-9._-]+\/?$/,
+                  message: "올바른 GitHub 프로필 URL을 입력해주세요.",
+                },
+              })}
+              aria-invalid={errors.githubUrl ? "true" : "false"}
+              aria-describedby={
+                errors.githubUrl ? "github-error" : "github-help"
+              }
+              style={{
+                width: "100%",
+                padding: "8px 12px",
+                border: `2px solid ${errors.githubUrl ? "#e53e3e" : "#d1d5db"}`,
+                borderRadius: "4px",
+                fontSize: "16px",
+                outline: "none",
+              }}
+            />
+            <div
+              id="github-help"
+              style={{
+                fontSize: "12px",
+                color: "#6b7280",
+                marginTop: "2px",
+              }}
+            >
+              예: https://github.com/username
+            </div>
+            {errors.githubUrl && (
+              <div
+                id="github-error"
+                role="alert"
+                style={{
+                  color: "#e53e3e",
+                  fontSize: "14px",
+                  marginTop: "4px",
+                }}
+              >
+                {errors.githubUrl.message}
               </div>
             )}
           </div>
@@ -361,7 +424,7 @@ export const FormModal = ({
                 cursor: isValid ? "pointer" : "not-allowed",
               }}
             >
-              전송
+              제출
             </button>
           </div>
           <div

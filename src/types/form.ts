@@ -1,7 +1,8 @@
 export type FormData = {
   name: string;
   email: string;
-  message: string;
+  experience: string;
+  githubUrl?: string;
 }
 
 export interface ModalState {
